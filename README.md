@@ -151,6 +151,8 @@ const assistant = await Agent.create("Clinical Assistant", systemPrompt, [lookup
 });
 ```
 
+`modelId` is the messaging model, `voiceModelId` is the voice model, and leaving it out uses the platform default voice model (`agent.update({ voiceModelId: null })` clears it).
+
 ## Contexts & chat
 
 The context is where most of the action lives.

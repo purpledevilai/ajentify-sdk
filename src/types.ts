@@ -143,6 +143,7 @@ export interface ApiAgent {
   realtime_voice?: string | null;
   initialize_tool_id?: string | null;
   model_id?: string | null;
+  voice_model_id?: string | null;
   stage_id?: string | null;
   logical_name?: string | null;
   created_at: number;
@@ -164,6 +165,7 @@ export interface CreateAgentParams {
   realtime_voice?: string | null;
   initialize_tool_id?: string | null;
   model_id?: string | null;
+  voice_model_id?: string | null;
 }
 
 export interface GetAgentsResponse {
