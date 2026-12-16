@@ -19,6 +19,8 @@ export interface AgentCreateOptions {
   description?: string;
   isPublic?: boolean;
   modelId?: string;
+  /** Model for voice calls (`modelId` is the messaging model). Leave it out to use the platform default voice model. */
+  voiceModelId?: string | null;
   agentSpeaksFirst?: boolean;
   promptArgNames?: string[];
   voiceId?: string | null;
@@ -38,6 +40,8 @@ export interface AgentUpdateOptions {
   mcpConnections?: string[];
   isPublic?: boolean;
   modelId?: string;
+  /** Model for voice calls (`modelId` is the messaging model). `null` clears it, back to the platform default voice model. */
+  voiceModelId?: string | null;
   agentSpeaksFirst?: boolean;
   promptArgNames?: string[];
   voiceId?: string | null;
@@ -65,6 +69,8 @@ export interface Agent {
   readonly realtimeVoice: string | null;
   readonly initializeToolId: string | null;
   readonly modelId: string | null;
+  /** Model for voice calls (`modelId` is the messaging model). `null` means the platform default voice model. */
+  readonly voiceModelId: string | null;
   readonly stageId: string | null;
   readonly logicalName: string | null;
   readonly createdAt: number;
@@ -92,6 +98,7 @@ class AgentImpl implements Agent {
   readonly realtimeVoice: string | null;
   readonly initializeToolId: string | null;
   readonly modelId: string | null;
+  readonly voiceModelId: string | null;
   readonly stageId: string | null;
   readonly logicalName: string | null;
   readonly createdAt: number;
@@ -117,6 +124,7 @@ class AgentImpl implements Agent {
     this.realtimeVoice = data.realtime_voice ?? null;
     this.initializeToolId = data.initialize_tool_id ?? null;
     this.modelId = data.model_id ?? null;
+    this.voiceModelId = data.voice_model_id ?? null;
     this.stageId = data.stage_id ?? null;
     this.logicalName = data.logical_name ?? null;
     this.createdAt = data.created_at;
@@ -132,6 +140,7 @@ class AgentImpl implements Agent {
     if (options.mcpConnections !== undefined) body.mcp_connections = options.mcpConnections;
     if (options.isPublic !== undefined) body.is_public = options.isPublic;
     if (options.modelId !== undefined) body.model_id = options.modelId;
+    if (options.voiceModelId !== undefined) body.voice_model_id = options.voiceModelId;
     if (options.agentSpeaksFirst !== undefined) body.agent_speaks_first = options.agentSpeaksFirst;
     if (options.promptArgNames !== undefined) {
       body.uses_prompt_args = options.promptArgNames.length > 0;
@@ -192,6 +201,7 @@ export function createAgentApi(getClient: GetClient): AgentApi {
     if (options.mcpConnections !== undefined) body.mcp_connections = options.mcpConnections;
     if (options.orgId !== undefined) body.org_id = options.orgId;
     if (options.modelId !== undefined) body.model_id = options.modelId;
+    if (options.voiceModelId !== undefined) body.voice_model_id = options.voiceModelId;
     if (options.agentSpeaksFirst !== undefined) body.agent_speaks_first = options.agentSpeaksFirst;
     if (options.promptArgNames !== undefined) {
       body.uses_prompt_args = options.promptArgNames.length > 0;

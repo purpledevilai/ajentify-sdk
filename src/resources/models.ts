@@ -3,7 +3,7 @@ import type { ApiLLMModel, GetModelsResponse } from "../types.js";
 
 /** An available LLM model and its pricing/metadata. */
 export interface Model {
-  /** The model identifier (pass as `modelId` to agents / contexts). */
+  /** The model identifier (pass as `modelId` to agents / contexts, or as an agent's `voiceModelId` for a voice model). */
   id: string;
   provider: string;
   inputTokenCost: number;
